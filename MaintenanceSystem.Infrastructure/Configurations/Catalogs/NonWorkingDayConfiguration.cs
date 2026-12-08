@@ -26,6 +26,11 @@ namespace MaintenanceSystem.Infrastructure.Configurations.Catalogs
             builder.HasIndex(x => new { x.SiteId, x.PlantId, x.Date })
                    .IsUnique();
 
+            // Site-wide days (no plant) must also be unique per date.
+            builder.HasIndex(x => new { x.SiteId, x.Date })
+                   .IsUnique()
+                   .HasFilter("[PLANT_ID] IS NULL");
+
             builder.HasOne(x => x.Site)
                    .WithMany(x => x.NonWorkingDays)
                    .HasForeignKey(x => x.SiteId)

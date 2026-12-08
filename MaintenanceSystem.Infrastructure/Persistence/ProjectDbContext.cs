@@ -4,6 +4,7 @@ using MaintenanceSystem.Domain.Entities.Common;
 using MaintenanceSystem.Domain.Entities.Equipments;
 using MaintenanceSystem.Domain.Entities.IDM;
 using MaintenanceSystem.Domain.Entities.Maintenance;
+using MaintenanceSystem.Domain.Entities.Notifications;
 using Microsoft.EntityFrameworkCore;
 
 namespace MaintenanceSystem.Infrastructure.Persistence
@@ -18,6 +19,7 @@ namespace MaintenanceSystem.Infrastructure.Persistence
         public DbSet<IDMAccount> IDMAccounts { get; set; }
         public DbSet<IDMRole> IDMRoles { get; set; }
         public DbSet<IDMAccountRole> IDMAccountRoles { get; set; }
+        public DbSet<IDMAccountSite> IDMAccountSites { get; set; }
 
         // Catalogs
         public DbSet<Site> Sites { get; set; }
@@ -27,6 +29,12 @@ namespace MaintenanceSystem.Infrastructure.Persistence
         public DbSet<Procedure> Procedures { get; set; }
         public DbSet<ProcedureChecklistItem> ProcedureChecklistItems { get; set; }
         public DbSet<NonWorkingDay> NonWorkingDays { get; set; }
+        public DbSet<TechnicianProfile> TechnicianProfiles { get; set; }
+        public DbSet<Reason> Reasons { get; set; }
+
+        // Notifications
+        public DbSet<NotificationRule> NotificationRules { get; set; }
+        public DbSet<NotificationLog> NotificationLogs { get; set; }
 
         // Equipments
         public DbSet<Equipment> Equipments { get; set; }

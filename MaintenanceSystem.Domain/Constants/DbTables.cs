@@ -13,6 +13,7 @@
         public const string IdmAccount = AppPrefix + "_IDM_ACCOUNT";
         public const string IdmRole = AppPrefix + "_IDM_ROLE";
         public const string IdmAccountRole = AppPrefix + "_IDM_ACCOUNT_ROLE";
+        public const string IdmAccountSite = AppPrefix + "_IDM_ACCOUNT_SITE";
 
         // CAT: catalogs
         public const string CatSite = AppPrefix + "_CAT_SITE";
@@ -22,6 +23,14 @@
         public const string CatProcedure = AppPrefix + "_CAT_PROCEDURE";
         public const string CatProcedureChecklistItem = AppPrefix + "_CAT_PROCEDURE_CHECKLIST_ITEM";
         public const string CatNonWorkingDay = AppPrefix + "_CAT_NON_WORKING_DAY";
+        public const string CatTechnicianProfile = AppPrefix + "_CAT_TECHNICIAN_PROFILE";
+        public const string CatReason = AppPrefix + "_CAT_REASON";
+
+        // CFG: configuration
+        public const string CfgNotificationRule = AppPrefix + "_CFG_NOTIFICATION_RULE";
+
+        // NTF: notifications
+        public const string NtfNotificationLog = AppPrefix + "_NTF_NOTIFICATION_LOG";
 
         // MNT: equipment and maintenance operation
         public const string MntEquipment = AppPrefix + "_MNT_EQUIPMENT";

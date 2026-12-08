@@ -23,6 +23,10 @@ namespace MaintenanceSystem.Infrastructure.Configurations.Catalogs
                    .IsRequired()
                    .HasMaxLength(100);
 
+            builder.Property(x => x.WorkingDaysMask)
+                   .IsRequired()
+                   .HasDefaultValue(Site.DefaultWorkingDaysMask);
+
             builder.Property(x => x.IsActive)
                    .IsRequired();
 

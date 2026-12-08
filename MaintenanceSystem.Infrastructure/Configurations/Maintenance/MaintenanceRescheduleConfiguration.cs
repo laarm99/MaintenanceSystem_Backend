@@ -35,6 +35,11 @@ namespace MaintenanceSystem.Infrastructure.Configurations.Maintenance
                    .WithMany()
                    .HasForeignKey(x => x.ChangedByAccountId)
                    .OnDelete(DeleteBehavior.Restrict);
+
+            builder.HasOne(x => x.ReasonCatalog)
+                   .WithMany()
+                   .HasForeignKey(x => x.ReasonId)
+                   .OnDelete(DeleteBehavior.Restrict);
         }
     }
 }

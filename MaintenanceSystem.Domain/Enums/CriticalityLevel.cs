@@ -1,10 +1,10 @@
-﻿namespace MaintenanceSystem.Domain.Enums
+namespace MaintenanceSystem.Domain.Enums
 {
+    // Level3 is the most critical.
     public enum CriticalityLevel
     {
-        Low,
-        Medium,
-        High,
-        Critical
+        Level1,
+        Level2,
+        Level3
     }
 }

@@ -235,6 +235,10 @@ namespace MaintenanceSystem.Infrastructure.Migrations
 
                     b.HasIndex("PlantId");
 
+                    b.HasIndex("SiteId", "Date")
+                        .IsUnique()
+                        .HasFilter("[PLANT_ID] IS NULL");
+
                     b.HasIndex("SiteId", "PlantId", "Date")
                         .IsUnique()
                         .HasFilter("[PLANT_ID] IS NOT NULL");
@@ -403,6 +407,206 @@ namespace MaintenanceSystem.Infrastructure.Migrations
                     b.ToTable("MNTSYS_CAT_PROCEDURE_CHECKLIST_ITEM");
                 });
 
+            modelBuilder.Entity("MaintenanceSystem.Domain.Entities.Catalogs.Reason", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasColumnName("ID");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)")
+                        .HasColumnName("CODE");
+
+                    b.Property<string>("CreatedBy")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)")
+                        .HasColumnName("CREATED_BY");
+
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("CREATED_DATE");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)")
+                        .HasColumnName("DESCRIPTION");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit")
+                        .HasColumnName("IS_ACTIVE");
+
+                    b.Property<string>("Type")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)")
+                        .HasColumnName("TYPE");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)")
+                        .HasColumnName("UPDATED_BY");
+
+                    b.Property<DateTime?>("UpdatedDate")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("UPDATED_DATE");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Type", "Code")
+                        .IsUnique();
+
+                    b.ToTable("MNTSYS_CAT_REASON");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Code = "NO_ACCESS",
+                            CreatedBy = "SYSTEM",
+                            CreatedDate = new DateTime(2026, 12, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "Falta de acceso al equipo",
+                            IsActive = true,
+                            Type = "NotPerformed"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Code = "SPARE_PART",
+                            CreatedBy = "SYSTEM",
+                            CreatedDate = new DateTime(2026, 12, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "Falta de refacción",
+                            IsActive = true,
+                            Type = "NotPerformed"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Code = "PRODUCTION",
+                            CreatedBy = "SYSTEM",
+                            CreatedDate = new DateTime(2026, 12, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "Producción no liberó el equipo",
+                            IsActive = true,
+                            Type = "NotPerformed"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Code = "TECH_UNAVAILABLE",
+                            CreatedBy = "SYSTEM",
+                            CreatedDate = new DateTime(2026, 12, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "Técnico no disponible",
+                            IsActive = true,
+                            Type = "NotPerformed"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Code = "PLANT_SHUTDOWN",
+                            CreatedBy = "SYSTEM",
+                            CreatedDate = new DateTime(2026, 12, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "Cierre de planta",
+                            IsActive = true,
+                            Type = "NotPerformed"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Code = "OTHER",
+                            CreatedBy = "SYSTEM",
+                            CreatedDate = new DateTime(2026, 12, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "Otro",
+                            IsActive = true,
+                            Type = "NotPerformed"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Code = "PRODUCTION",
+                            CreatedBy = "SYSTEM",
+                            CreatedDate = new DateTime(2026, 12, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "Solicitud de producción",
+                            IsActive = true,
+                            Type = "Reschedule"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Code = "TECH_UNAVAILABLE",
+                            CreatedBy = "SYSTEM",
+                            CreatedDate = new DateTime(2026, 12, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "Técnico no disponible",
+                            IsActive = true,
+                            Type = "Reschedule"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            Code = "PLANT_SHUTDOWN",
+                            CreatedBy = "SYSTEM",
+                            CreatedDate = new DateTime(2026, 12, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "Cierre de planta",
+                            IsActive = true,
+                            Type = "Reschedule"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            Code = "OVERLAP",
+                            CreatedBy = "SYSTEM",
+                            CreatedDate = new DateTime(2026, 12, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "Empalme con otra actividad",
+                            IsActive = true,
+                            Type = "Reschedule"
+                        },
+                        new
+                        {
+                            Id = 11,
+                            Code = "OTHER",
+                            CreatedBy = "SYSTEM",
+                            CreatedDate = new DateTime(2026, 12, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "Otro",
+                            IsActive = true,
+                            Type = "Reschedule"
+                        },
+                        new
+                        {
+                            Id = 12,
+                            Code = "EQUIPMENT_RETIRED",
+                            CreatedBy = "SYSTEM",
+                            CreatedDate = new DateTime(2026, 12, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "Equipo dado de baja o reemplazado",
+                            IsActive = true,
+                            Type = "Cancel"
+                        },
+                        new
+                        {
+                            Id = 13,
+                            Code = "DUPLICATED",
+                            CreatedBy = "SYSTEM",
+                            CreatedDate = new DateTime(2026, 12, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "Actividad duplicada",
+                            IsActive = true,
+                            Type = "Cancel"
+                        },
+                        new
+                        {
+                            Id = 14,
+                            Code = "OTHER",
+                            CreatedBy = "SYSTEM",
+                            CreatedDate = new DateTime(2026, 12, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "Otro",
+                            IsActive = true,
+                            Type = "Cancel"
+                        });
+                });
+
             modelBuilder.Entity("MaintenanceSystem.Domain.Entities.Catalogs.Site", b =>
                 {
                     b.Property<int>("Id")
@@ -453,12 +657,72 @@ namespace MaintenanceSystem.Infrastructure.Migrations
                         .HasColumnType("datetime2")
                         .HasColumnName("UPDATED_DATE");
 
+                    b.Property<byte>("WorkingDaysMask")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("tinyint")
+                        .HasDefaultValue((byte)31)
+                        .HasColumnName("WORKING_DAYS_MASK");
+
                     b.HasKey("Id");
 
                     b.HasIndex("Code")
                         .IsUnique();
 
                     b.ToTable("MNTSYS_CAT_SITE");
+                });
+
+            modelBuilder.Entity("MaintenanceSystem.Domain.Entities.Catalogs.TechnicianProfile", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasColumnName("ID");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("AccountId")
+                        .HasColumnType("int")
+                        .HasColumnName("ACCOUNT_ID");
+
+                    b.Property<string>("CreatedBy")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)")
+                        .HasColumnName("CREATED_BY");
+
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("CREATED_DATE");
+
+                    b.Property<int?>("DefaultPlantId")
+                        .HasColumnType("int")
+                        .HasColumnName("DEFAULT_PLANT_ID");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit")
+                        .HasColumnName("IS_ACTIVE");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)")
+                        .HasColumnName("UPDATED_BY");
+
+                    b.Property<DateTime?>("UpdatedDate")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("UPDATED_DATE");
+
+                    b.Property<int?>("WeeklyCapacityMinutes")
+                        .HasColumnType("int")
+                        .HasColumnName("WEEKLY_CAPACITY_MINUTES");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AccountId")
+                        .IsUnique();
+
+                    b.HasIndex("DefaultPlantId");
+
+                    b.ToTable("MNTSYS_CAT_TECHNICIAN_PROFILE");
                 });
 
             modelBuilder.Entity("MaintenanceSystem.Domain.Entities.Equipments.Equipment", b =>
@@ -547,6 +811,10 @@ namespace MaintenanceSystem.Infrastructure.Migrations
                         .HasColumnType("nvarchar(100)")
                         .HasColumnName("SERIAL_NUMBER");
 
+                    b.Property<byte?>("StartMonth")
+                        .HasColumnType("tinyint")
+                        .HasColumnName("START_MONTH");
+
                     b.Property<string>("Status")
                         .IsRequired()
                         .HasMaxLength(20)
@@ -585,7 +853,10 @@ namespace MaintenanceSystem.Infrastructure.Migrations
                     b.HasIndex("Tag")
                         .IsUnique();
 
-                    b.ToTable("MNTSYS_MNT_EQUIPMENT");
+                    b.ToTable("MNTSYS_MNT_EQUIPMENT", t =>
+                        {
+                            t.HasCheckConstraint("CK_MNTSYS_MNT_EQUIPMENT_START_MONTH", "[START_MONTH] IS NULL OR [START_MONTH] BETWEEN 1 AND 12");
+                        });
                 });
 
             modelBuilder.Entity("MaintenanceSystem.Domain.Entities.IDM.IDMAccount", b =>
@@ -648,6 +919,23 @@ namespace MaintenanceSystem.Infrastructure.Migrations
                     b.ToTable("MNTSYS_IDM_ACCOUNT_ROLE");
                 });
 
+            modelBuilder.Entity("MaintenanceSystem.Domain.Entities.IDM.IDMAccountSite", b =>
+                {
+                    b.Property<int>("AccountId")
+                        .HasColumnType("int")
+                        .HasColumnName("ACCOUNT_ID");
+
+                    b.Property<int>("SiteId")
+                        .HasColumnType("int")
+                        .HasColumnName("SITE_ID");
+
+                    b.HasKey("AccountId", "SiteId");
+
+                    b.HasIndex("SiteId");
+
+                    b.ToTable("MNTSYS_IDM_ACCOUNT_SITE");
+                });
+
             modelBuilder.Entity("MaintenanceSystem.Domain.Entities.IDM.IDMRole", b =>
                 {
                     b.Property<int>("Id")
@@ -684,6 +972,10 @@ namespace MaintenanceSystem.Infrastructure.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<int?>("CompletedByAccountId")
+                        .HasColumnType("int")
+                        .HasColumnName("COMPLETED_BY_ACCOUNT_ID");
+
                     b.Property<DateTime?>("CompletedDate")
                         .HasColumnType("datetime2")
                         .HasColumnName("COMPLETED_DATE");
@@ -698,9 +990,19 @@ namespace MaintenanceSystem.Infrastructure.Migrations
                         .HasColumnType("datetime2")
                         .HasColumnName("CREATED_DATE");
 
+                    b.Property<string>("Criticality")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)")
+                        .HasColumnName("CRITICALITY");
+
                     b.Property<int>("EquipmentId")
                         .HasColumnType("int")
                         .HasColumnName("EQUIPMENT_ID");
+
+                    b.Property<int?>("EstimatedDurationMinutes")
+                        .HasColumnType("int")
+                        .HasColumnName("ESTIMATED_DURATION_MINUTES");
 
                     b.Property<bool>("IsUnplanned")
                         .HasColumnType("bit")
@@ -715,6 +1017,10 @@ namespace MaintenanceSystem.Infrastructure.Migrations
                         .HasColumnType("nvarchar(500)")
                         .HasColumnName("NOT_PERFORMED_REASON");
 
+                    b.Property<int?>("NotPerformedReasonId")
+                        .HasColumnType("int")
+                        .HasColumnName("NOT_PERFORMED_REASON_ID");
+
                     b.Property<string>("Notes")
                         .HasMaxLength(2000)
                         .HasColumnType("nvarchar(2000)")
@@ -723,6 +1029,10 @@ namespace MaintenanceSystem.Infrastructure.Migrations
                     b.Property<DateOnly>("OriginalScheduledDate")
                         .HasColumnType("date")
                         .HasColumnName("ORIGINAL_SCHEDULED_DATE");
+
+                    b.Property<int?>("ProcedureId")
+                        .HasColumnType("int")
+                        .HasColumnName("PROCEDURE_ID");
 
                     b.Property<DateOnly>("ScheduledDate")
                         .HasColumnType("date")
@@ -742,11 +1052,6 @@ namespace MaintenanceSystem.Infrastructure.Migrations
                         .HasColumnType("int")
                         .HasColumnName("TECHNICIAN_ACCOUNT_ID");
 
-                    b.Property<string>("TicketNumber")
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)")
-                        .HasColumnName("TICKET_NUMBER");
-
                     b.Property<string>("UpdatedBy")
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)")
@@ -758,15 +1063,21 @@ namespace MaintenanceSystem.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("CompletedByAccountId");
+
                     b.HasIndex("MaintenancePlanId");
+
+                    b.HasIndex("NotPerformedReasonId");
+
+                    b.HasIndex("ProcedureId");
 
                     b.HasIndex("ScheduledDate");
 
                     b.HasIndex("Status");
 
-                    b.HasIndex("TechnicianAccountId");
-
                     b.HasIndex("EquipmentId", "ScheduledDate");
+
+                    b.HasIndex("TechnicianAccountId", "ScheduledDate");
 
                     b.ToTable("MNTSYS_MNT_ACTIVITY");
                 });
@@ -963,13 +1274,204 @@ namespace MaintenanceSystem.Infrastructure.Migrations
                         .HasColumnType("nvarchar(500)")
                         .HasColumnName("REASON");
 
+                    b.Property<int?>("ReasonId")
+                        .HasColumnType("int")
+                        .HasColumnName("REASON_ID");
+
                     b.HasKey("Id");
 
                     b.HasIndex("ChangedByAccountId");
 
                     b.HasIndex("MaintenanceActivityId");
 
+                    b.HasIndex("ReasonId");
+
                     b.ToTable("MNTSYS_MNT_RESCHEDULE");
+                });
+
+            modelBuilder.Entity("MaintenanceSystem.Domain.Entities.Notifications.NotificationLog", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasColumnName("ID");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<string>("ErrorMessage")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)")
+                        .HasColumnName("ERROR_MESSAGE");
+
+                    b.Property<string>("Event")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)")
+                        .HasColumnName("EVENT");
+
+                    b.Property<int>("MaintenanceActivityId")
+                        .HasColumnType("int")
+                        .HasColumnName("MAINTENANCE_ACTIVITY_ID");
+
+                    b.Property<int?>("NotificationRuleId")
+                        .HasColumnType("int")
+                        .HasColumnName("NOTIFICATION_RULE_ID");
+
+                    b.Property<string>("Recipients")
+                        .IsRequired()
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)")
+                        .HasColumnName("RECIPIENTS");
+
+                    b.Property<DateOnly>("SendDay")
+                        .HasColumnType("date")
+                        .HasColumnName("SEND_DAY");
+
+                    b.Property<DateTime?>("SentDate")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("SENT_DATE");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)")
+                        .HasColumnName("STATUS");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("NotificationRuleId");
+
+                    b.HasIndex("MaintenanceActivityId", "Event", "SendDay")
+                        .IsUnique();
+
+                    b.ToTable("MNTSYS_NTF_NOTIFICATION_LOG");
+                });
+
+            modelBuilder.Entity("MaintenanceSystem.Domain.Entities.Notifications.NotificationRule", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasColumnName("ID");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("CreatedBy")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)")
+                        .HasColumnName("CREATED_BY");
+
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("CREATED_DATE");
+
+                    b.Property<int?>("DaysOffset")
+                        .HasColumnType("int")
+                        .HasColumnName("DAYS_OFFSET");
+
+                    b.Property<string>("Event")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)")
+                        .HasColumnName("EVENT");
+
+                    b.Property<string>("ExtraEmails")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)")
+                        .HasColumnName("EXTRA_EMAILS");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit")
+                        .HasColumnName("IS_ACTIVE");
+
+                    b.Property<string>("MinCriticality")
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)")
+                        .HasColumnName("MIN_CRITICALITY");
+
+                    b.Property<bool>("NotifyAssignee")
+                        .HasColumnType("bit")
+                        .HasColumnName("NOTIFY_ASSIGNEE");
+
+                    b.Property<bool>("RepeatDaily")
+                        .HasColumnType("bit")
+                        .HasColumnName("REPEAT_DAILY");
+
+                    b.Property<int?>("SiteId")
+                        .HasColumnType("int")
+                        .HasColumnName("SITE_ID");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)")
+                        .HasColumnName("UPDATED_BY");
+
+                    b.Property<DateTime?>("UpdatedDate")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("UPDATED_DATE");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("SiteId", "Event");
+
+                    b.ToTable("MNTSYS_CFG_NOTIFICATION_RULE");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CreatedBy = "SYSTEM",
+                            CreatedDate = new DateTime(2026, 12, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DaysOffset = -7,
+                            Event = "OneWeek",
+                            IsActive = true,
+                            NotifyAssignee = true,
+                            RepeatDaily = false
+                        },
+                        new
+                        {
+                            Id = 2,
+                            CreatedBy = "SYSTEM",
+                            CreatedDate = new DateTime(2026, 12, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DaysOffset = -2,
+                            Event = "TwoDays",
+                            IsActive = true,
+                            NotifyAssignee = true,
+                            RepeatDaily = false
+                        },
+                        new
+                        {
+                            Id = 3,
+                            CreatedBy = "SYSTEM",
+                            CreatedDate = new DateTime(2026, 12, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DaysOffset = 0,
+                            Event = "DueDay",
+                            IsActive = true,
+                            NotifyAssignee = true,
+                            RepeatDaily = false
+                        },
+                        new
+                        {
+                            Id = 4,
+                            CreatedBy = "SYSTEM",
+                            CreatedDate = new DateTime(2026, 12, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DaysOffset = 1,
+                            Event = "Overdue",
+                            IsActive = true,
+                            NotifyAssignee = true,
+                            RepeatDaily = true
+                        },
+                        new
+                        {
+                            Id = 5,
+                            CreatedBy = "SYSTEM",
+                            CreatedDate = new DateTime(2026, 12, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Event = "Rescheduled",
+                            IsActive = true,
+                            NotifyAssignee = true,
+                            RepeatDaily = false
+                        });
                 });
 
             modelBuilder.Entity("MaintenanceSystem.Domain.Entities.Catalogs.Area", b =>
@@ -1033,6 +1535,24 @@ namespace MaintenanceSystem.Infrastructure.Migrations
                     b.Navigation("Procedure");
                 });
 
+            modelBuilder.Entity("MaintenanceSystem.Domain.Entities.Catalogs.TechnicianProfile", b =>
+                {
+                    b.HasOne("MaintenanceSystem.Domain.Entities.IDM.IDMAccount", "Account")
+                        .WithMany()
+                        .HasForeignKey("AccountId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("MaintenanceSystem.Domain.Entities.Catalogs.Plant", "DefaultPlant")
+                        .WithMany()
+                        .HasForeignKey("DefaultPlantId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("Account");
+
+                    b.Navigation("DefaultPlant");
+                });
+
             modelBuilder.Entity("MaintenanceSystem.Domain.Entities.Equipments.Equipment", b =>
                 {
                     b.HasOne("MaintenanceSystem.Domain.Entities.Catalogs.Area", "Area")
@@ -1092,8 +1612,32 @@ namespace MaintenanceSystem.Infrastructure.Migrations
                     b.Navigation("Role");
                 });
 
+            modelBuilder.Entity("MaintenanceSystem.Domain.Entities.IDM.IDMAccountSite", b =>
+                {
+                    b.HasOne("MaintenanceSystem.Domain.Entities.IDM.IDMAccount", "Account")
+                        .WithMany()
+                        .HasForeignKey("AccountId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("MaintenanceSystem.Domain.Entities.Catalogs.Site", "Site")
+                        .WithMany()
+                        .HasForeignKey("SiteId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Account");
+
+                    b.Navigation("Site");
+                });
+
             modelBuilder.Entity("MaintenanceSystem.Domain.Entities.Maintenance.MaintenanceActivity", b =>
                 {
+                    b.HasOne("MaintenanceSystem.Domain.Entities.IDM.IDMAccount", "CompletedByAccount")
+                        .WithMany()
+                        .HasForeignKey("CompletedByAccountId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.HasOne("MaintenanceSystem.Domain.Entities.Equipments.Equipment", "Equipment")
                         .WithMany("MaintenanceActivities")
                         .HasForeignKey("EquipmentId")
@@ -1105,14 +1649,30 @@ namespace MaintenanceSystem.Infrastructure.Migrations
                         .HasForeignKey("MaintenancePlanId")
                         .OnDelete(DeleteBehavior.Restrict);
 
+                    b.HasOne("MaintenanceSystem.Domain.Entities.Catalogs.Reason", "NotPerformedReasonCatalog")
+                        .WithMany()
+                        .HasForeignKey("NotPerformedReasonId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("MaintenanceSystem.Domain.Entities.Catalogs.Procedure", "Procedure")
+                        .WithMany()
+                        .HasForeignKey("ProcedureId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.HasOne("MaintenanceSystem.Domain.Entities.IDM.IDMAccount", "TechnicianAccount")
                         .WithMany()
                         .HasForeignKey("TechnicianAccountId")
                         .OnDelete(DeleteBehavior.Restrict);
 
+                    b.Navigation("CompletedByAccount");
+
                     b.Navigation("Equipment");
 
                     b.Navigation("MaintenancePlan");
+
+                    b.Navigation("NotPerformedReasonCatalog");
+
+                    b.Navigation("Procedure");
 
                     b.Navigation("TechnicianAccount");
                 });
@@ -1179,9 +1739,44 @@ namespace MaintenanceSystem.Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("MaintenanceSystem.Domain.Entities.Catalogs.Reason", "ReasonCatalog")
+                        .WithMany()
+                        .HasForeignKey("ReasonId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.Navigation("ChangedByAccount");
 
                     b.Navigation("MaintenanceActivity");
+
+                    b.Navigation("ReasonCatalog");
+                });
+
+            modelBuilder.Entity("MaintenanceSystem.Domain.Entities.Notifications.NotificationLog", b =>
+                {
+                    b.HasOne("MaintenanceSystem.Domain.Entities.Maintenance.MaintenanceActivity", "MaintenanceActivity")
+                        .WithMany()
+                        .HasForeignKey("MaintenanceActivityId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("MaintenanceSystem.Domain.Entities.Notifications.NotificationRule", "NotificationRule")
+                        .WithMany()
+                        .HasForeignKey("NotificationRuleId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("MaintenanceActivity");
+
+                    b.Navigation("NotificationRule");
+                });
+
+            modelBuilder.Entity("MaintenanceSystem.Domain.Entities.Notifications.NotificationRule", b =>
+                {
+                    b.HasOne("MaintenanceSystem.Domain.Entities.Catalogs.Site", "Site")
+                        .WithMany()
+                        .HasForeignKey("SiteId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("Site");
                 });
 
             modelBuilder.Entity("MaintenanceSystem.Domain.Entities.Catalogs.Plant", b =>

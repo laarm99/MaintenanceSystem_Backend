@@ -49,6 +49,10 @@ namespace MaintenanceSystem.Infrastructure.Configurations.Equipments
             builder.Property(x => x.HasBackup)
                    .IsRequired();
 
+            builder.ToTable(t => t.HasCheckConstraint(
+                "CK_MNTSYS_MNT_EQUIPMENT_START_MONTH",
+                "[START_MONTH] IS NULL OR [START_MONTH] BETWEEN 1 AND 12"));
+
             builder.Property(x => x.Notes)
                    .HasMaxLength(1000);
 

@@ -31,7 +31,7 @@ namespace MaintenanceSystem.Infrastructure.Imports.Importers
             ImportColumn.Text("RESPONSIBLE_USER", false, "Usuario de dominio del responsable (debe estar registrado en la app).", "JPEREZ"),
             ImportColumn.Text("PROCEDURE_CODE", false, "Código del procedimiento de mantenimiento (debe existir).", "PROC-SRV-01"),
             ImportColumn.Enum<MaintenanceFrequency>("FREQUENCY", false, "Frecuencia. Vacío = frecuencia por defecto del tipo de equipo.", nameof(MaintenanceFrequency.Quarterly)),
-            ImportColumn.Enum<CriticalityLevel>("CRITICALITY", true, "Criticidad del equipo.", nameof(CriticalityLevel.High)),
+            ImportColumn.Enum<CriticalityLevel>("CRITICALITY", true, "Criticidad del equipo (Level3 = más crítico).", nameof(CriticalityLevel.Level2)),
             ImportColumn.Enum<EquipmentStatus>("STATUS", false, "Estatus. Vacío = Active.", nameof(EquipmentStatus.Active)),
             ImportColumn.Boolean("HAS_BACKUP", "Cuenta con respaldo/redundancia. Vacío = NO.", "NO"),
             ImportColumn.Text("NOTES", false, "Notas (máx. 1000).")

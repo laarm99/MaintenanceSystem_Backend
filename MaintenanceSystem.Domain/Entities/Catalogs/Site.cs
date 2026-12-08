@@ -16,6 +16,12 @@ namespace MaintenanceSystem.Domain.Entities.Catalogs
         [Column("TIME_ZONE")]
         public string TimeZone { get; set; } = string.Empty;
 
+        // Bit 0 = Monday ... bit 6 = Sunday. Default Monday to Friday.
+        [Column("WORKING_DAYS_MASK")]
+        public byte WorkingDaysMask { get; set; } = DefaultWorkingDaysMask;
+
+        public const byte DefaultWorkingDaysMask = 0b0011111;
+
         [Column("IS_ACTIVE")]
         public bool IsActive { get; set; } = true;
 

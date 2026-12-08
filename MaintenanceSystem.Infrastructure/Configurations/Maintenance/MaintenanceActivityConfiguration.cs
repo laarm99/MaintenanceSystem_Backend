@@ -25,8 +25,10 @@ namespace MaintenanceSystem.Infrastructure.Configurations.Maintenance
             builder.Property(x => x.IsUnplanned)
                    .IsRequired();
 
-            builder.Property(x => x.TicketNumber)
-                   .HasMaxLength(50);
+            builder.Property(x => x.Criticality)
+                   .IsRequired()
+                   .HasConversion<string>()
+                   .HasMaxLength(20);
 
             builder.Property(x => x.Notes)
                    .HasMaxLength(2000);
@@ -39,6 +41,9 @@ namespace MaintenanceSystem.Infrastructure.Configurations.Maintenance
             builder.HasIndex(x => x.Status);
 
             builder.HasIndex(x => new { x.EquipmentId, x.ScheduledDate });
+
+            // Overlap warnings and weekly balance per technician.
+            builder.HasIndex(x => new { x.TechnicianAccountId, x.ScheduledDate });
 
             builder.HasOne(x => x.MaintenancePlan)
                    .WithMany(x => x.Activities)
@@ -53,6 +58,21 @@ namespace MaintenanceSystem.Infrastructure.Configurations.Maintenance
             builder.HasOne(x => x.TechnicianAccount)
                    .WithMany()
                    .HasForeignKey(x => x.TechnicianAccountId)
+                   .OnDelete(DeleteBehavior.Restrict);
+
+            builder.HasOne(x => x.Procedure)
+                   .WithMany()
+                   .HasForeignKey(x => x.ProcedureId)
+                   .OnDelete(DeleteBehavior.Restrict);
+
+            builder.HasOne(x => x.CompletedByAccount)
+                   .WithMany()
+                   .HasForeignKey(x => x.CompletedByAccountId)
+                   .OnDelete(DeleteBehavior.Restrict);
+
+            builder.HasOne(x => x.NotPerformedReasonCatalog)
+                   .WithMany()
+                   .HasForeignKey(x => x.NotPerformedReasonId)
                    .OnDelete(DeleteBehavior.Restrict);
         }
     }

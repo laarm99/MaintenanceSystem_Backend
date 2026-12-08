@@ -1,4 +1,5 @@
 ﻿using MaintenanceSystem.Domain.Constants;
+using MaintenanceSystem.Domain.Entities.Catalogs;
 using MaintenanceSystem.Domain.Entities.Common;
 using MaintenanceSystem.Domain.Entities.Equipments;
 using MaintenanceSystem.Domain.Entities.IDM;
@@ -20,6 +21,16 @@ namespace MaintenanceSystem.Domain.Entities.Maintenance
         [Column("TECHNICIAN_ACCOUNT_ID")]
         public int? TechnicianAccountId { get; set; }
 
+        // Snapshot of the equipment data at scheduling time.
+        [Column("PROCEDURE_ID")]
+        public int? ProcedureId { get; set; }
+
+        [Column("CRITICALITY")]
+        public CriticalityLevel Criticality { get; set; }
+
+        [Column("ESTIMATED_DURATION_MINUTES")]
+        public int? EstimatedDurationMinutes { get; set; }
+
         [Column("ORIGINAL_SCHEDULED_DATE")]
         public DateOnly OriginalScheduledDate { get; set; }
 
@@ -32,17 +43,20 @@ namespace MaintenanceSystem.Domain.Entities.Maintenance
         [Column("COMPLETED_DATE")]
         public DateTime? CompletedDate { get; set; }
 
+        [Column("COMPLETED_BY_ACCOUNT_ID")]
+        public int? CompletedByAccountId { get; set; }
+
         [Column("STATUS")]
         public MaintenanceStatus Status { get; set; } = MaintenanceStatus.Scheduled;
 
         [Column("IS_UNPLANNED")]
         public bool IsUnplanned { get; set; }
 
-        [Column("TICKET_NUMBER")]
-        public string? TicketNumber { get; set; }
-
         [Column("NOTES")]
         public string? Notes { get; set; }
+
+        [Column("NOT_PERFORMED_REASON_ID")]
+        public int? NotPerformedReasonId { get; set; }
 
         [Column("NOT_PERFORMED_REASON")]
         public string? NotPerformedReason { get; set; }
@@ -52,6 +66,12 @@ namespace MaintenanceSystem.Domain.Entities.Maintenance
         public Equipment Equipment { get; set; } = null!;
 
         public IDMAccount? TechnicianAccount { get; set; }
+
+        public Procedure? Procedure { get; set; }
+
+        public IDMAccount? CompletedByAccount { get; set; }
+
+        public Reason? NotPerformedReasonCatalog { get; set; }
 
         public ICollection<MaintenanceChecklistResult> ChecklistResults { get; set; } = new List<MaintenanceChecklistResult>();
 

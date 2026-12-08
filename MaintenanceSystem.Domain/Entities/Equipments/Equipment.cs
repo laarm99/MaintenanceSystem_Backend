@@ -56,6 +56,10 @@ namespace MaintenanceSystem.Domain.Entities.Equipments
         [Column("HAS_BACKUP")]
         public bool HasBackup { get; set; }
 
+        // Month (1-12) used as the starting point when generating the annual plan.
+        [Column("START_MONTH")]
+        public byte? StartMonth { get; set; }
+
         [Column("NOTES")]
         public string? Notes { get; set; }
 

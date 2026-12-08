@@ -1,4 +1,5 @@
 ﻿using MaintenanceSystem.Domain.Constants;
+using MaintenanceSystem.Domain.Entities.Catalogs;
 using MaintenanceSystem.Domain.Entities.IDM;
 using System.ComponentModel.DataAnnotations.Schema;
 
@@ -19,6 +20,9 @@ namespace MaintenanceSystem.Domain.Entities.Maintenance
         [Column("NEW_DATE")]
         public DateOnly NewDate { get; set; }
 
+        [Column("REASON_ID")]
+        public int? ReasonId { get; set; }
+
         [Column("REASON")]
         public string Reason { get; set; } = string.Empty;
 
@@ -29,6 +33,8 @@ namespace MaintenanceSystem.Domain.Entities.Maintenance
         public DateTime ChangedDate { get; set; }
 
         public MaintenanceActivity MaintenanceActivity { get; set; } = null!;
+
+        public Reason? ReasonCatalog { get; set; }
 
         public IDMAccount ChangedByAccount { get; set; } = null!;
     }
