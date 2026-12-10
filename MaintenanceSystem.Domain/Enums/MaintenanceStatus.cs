@@ -1,14 +1,15 @@
-﻿namespace MaintenanceSystem.Domain.Enums
+namespace MaintenanceSystem.Domain.Enums
 {
-    // Upcoming and Overdue are computed from SCHEDULED_DATE for display; they are never stored.
+    /// <summary>
+    /// Stored as Spanish text: Pendiente, Realizado, Atrasado, RealizadoConAtraso, NoRealizado.
+    /// Done, DoneLate and NotDone are closed statuses.
+    /// </summary>
     public enum MaintenanceStatus
     {
-        Scheduled,
-        Upcoming,
-        InProgress,
-        Completed,
+        Pending,
+        Done,
         Overdue,
-        NotPerformed,
-        Cancelled
+        DoneLate,
+        NotDone
     }
 }

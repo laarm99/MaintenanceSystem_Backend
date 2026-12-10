@@ -1,4 +1,5 @@
-﻿using MaintenanceSystem.Domain.Entities.Catalogs;
+using MaintenanceSystem.Domain.Constants;
+using MaintenanceSystem.Domain.Entities.Catalogs;
 using MaintenanceSystem.Infrastructure.Configurations.Common;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
@@ -9,11 +10,11 @@ namespace MaintenanceSystem.Infrastructure.Configurations.Catalogs
     {
         public void Configure(EntityTypeBuilder<Plant> builder)
         {
-            builder.ConfigureAuditable();
+            builder.ConfigureKey();
 
             builder.Property(x => x.Code)
                    .IsRequired()
-                   .HasMaxLength(20);
+                   .HasMaxLength(10);
 
             builder.Property(x => x.Name)
                    .IsRequired()
@@ -22,13 +23,16 @@ namespace MaintenanceSystem.Infrastructure.Configurations.Catalogs
             builder.Property(x => x.IsActive)
                    .IsRequired();
 
-            builder.HasIndex(x => new { x.SiteId, x.Code })
+            builder.HasIndex(x => x.Code)
                    .IsUnique();
 
-            builder.HasOne(x => x.Site)
-                   .WithMany(x => x.Plants)
-                   .HasForeignKey(x => x.SiteId)
-                   .OnDelete(DeleteBehavior.Restrict);
+            builder.HasData(SeedPlants());
+        }
+
+        private static IEnumerable<Plant> SeedPlants()
+        {
+            return Enumerable.Range(1, 6)
+                             .Select(n => new Plant { Id = n, Code = $"J{n}", Name = $"Planta J{n}", IsActive = true });
         }
     }
 }

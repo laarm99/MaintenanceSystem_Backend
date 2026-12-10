@@ -17,14 +17,13 @@ namespace MaintenanceSystem.Infrastructure.Imports
         public abstract Task ProcessAsync(IReadOnlyList<ImportRow> rows, ImportContext context, CancellationToken cancellationToken);
 
         /// <summary>
-        /// Call after the row values were assigned to <paramref name="entity"/>; sets audit user and the row action.
+        /// Call after the row values were assigned to <paramref name="entity"/>; sets the row action.
         /// </summary>
         protected static void Track<TEntity>(ImportContext context, ImportRow row, TEntity entity, bool isNew)
             where TEntity : class
         {
             if (isNew)
             {
-                if (entity is AuditableEntity created) created.CreatedBy = context.UserName;
                 context.Db.Add(entity);
                 row.Action = ImportRowAction.Create;
                 return;
@@ -33,16 +32,9 @@ namespace MaintenanceSystem.Infrastructure.Imports
             var entry = context.Db.Entry(entity);
             entry.DetectChanges();
 
-            if (entry.State == EntityState.Unchanged)
-            {
-                row.Action = ImportRowAction.Unchanged;
-                return;
-            }
-
-            if (entity is AuditableEntity updated) updated.UpdatedBy = context.UserName;
-            row.Action = ImportRowAction.Update;
+            row.Action = entry.State == EntityState.Unchanged
+                ? ImportRowAction.Unchanged
+                : ImportRowAction.Update;
         }
-
-        protected static string PlantKey(string siteCode, string plantCode) => $"{siteCode}/{plantCode}";
     }
 }

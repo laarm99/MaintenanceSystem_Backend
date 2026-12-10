@@ -1,78 +1,57 @@
-﻿using MaintenanceSystem.Domain.Constants;
+using MaintenanceSystem.Domain.Constants;
 using MaintenanceSystem.Domain.Entities.Catalogs;
 using MaintenanceSystem.Domain.Entities.Common;
-using MaintenanceSystem.Domain.Entities.IDM;
-using MaintenanceSystem.Domain.Entities.Maintenance;
 using MaintenanceSystem.Domain.Enums;
+using System;
+using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace MaintenanceSystem.Domain.Entities.Equipments
 {
+    /// <summary>
+    /// Physical equipment. Level and frequency come from its type but can be edited per equipment.
+    /// </summary>
     [Table(DbTables.MntEquipment)]
-    public class Equipment : AuditableEntity
+    public class Equipment : Entity
     {
-        [Column("TAG")]
-        public string Tag { get; set; } = string.Empty;
-
-        [Column("NAME")]
-        public string Name { get; set; } = string.Empty;
+        [Column("PLANT_ID")]
+        public int PlantId { get; set; }
 
         [Column("EQUIPMENT_TYPE_ID")]
         public int EquipmentTypeId { get; set; }
 
-        [Column("BRAND")]
-        public string? Brand { get; set; }
+        [Column("CODE")]
+        [MaxLength(50)]
+        public string Code { get; set; } = string.Empty;
 
-        [Column("MODEL")]
-        public string? Model { get; set; }
-
-        [Column("SERIAL_NUMBER")]
-        public string? SerialNumber { get; set; }
-
-        [Column("PLANT_ID")]
-        public int PlantId { get; set; }
-
-        [Column("AREA_ID")]
-        public int? AreaId { get; set; }
+        [Column("NAME")]
+        [MaxLength(150)]
+        public string Name { get; set; } = string.Empty;
 
         [Column("LOCATION")]
+        [MaxLength(150)]
         public string? Location { get; set; }
 
-        [Column("RESPONSIBLE_ACCOUNT_ID")]
-        public int? ResponsibleAccountId { get; set; }
+        [Column("LEVEL")]
+        public DifficultyLevel Level { get; set; } = DifficultyLevel.Level1;
 
-        [Column("PROCEDURE_ID")]
-        public int? ProcedureId { get; set; }
+        [Column("FREQUENCY_MONTHS")]
+        public MaintenanceFrequency FrequencyMonths { get; set; } = MaintenanceFrequency.Monthly;
 
-        [Column("FREQUENCY")]
-        public MaintenanceFrequency Frequency { get; set; }
+        [Column("LAST_DONE_DATE")]
+        public DateOnly? LastDoneDate { get; set; }
 
-        [Column("CRITICALITY")]
-        public CriticalityLevel Criticality { get; set; }
+        /// <summary>
+        /// Month (day 1) in which the next maintenance must be generated.
+        /// </summary>
+        [Column("NEXT_DUE_MONTH")]
+        public DateOnly NextDueMonth { get; set; }
 
-        [Column("STATUS")]
-        public EquipmentStatus Status { get; set; } = EquipmentStatus.Active;
-
-        [Column("HAS_BACKUP")]
-        public bool HasBackup { get; set; }
-
-        // Month (1-12) used as the starting point when generating the annual plan.
-        [Column("START_MONTH")]
-        public byte? StartMonth { get; set; }
-
-        [Column("NOTES")]
-        public string? Notes { get; set; }
-
-        public EquipmentType EquipmentType { get; set; } = null!;
+        [Column("IS_ACTIVE")]
+        public bool IsActive { get; set; } = true;
 
         public Plant Plant { get; set; } = null!;
 
-        public Area? Area { get; set; }
-
-        public IDMAccount? ResponsibleAccount { get; set; }
-
-        public Procedure? Procedure { get; set; }
-
-        public ICollection<MaintenanceActivity> MaintenanceActivities { get; set; } = new List<MaintenanceActivity>();
+        public EquipmentType EquipmentType { get; set; } = null!;
     }
 }

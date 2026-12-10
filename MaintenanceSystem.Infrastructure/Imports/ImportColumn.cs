@@ -27,6 +27,17 @@ namespace MaintenanceSystem.Infrastructure.Imports
             where TEnum : struct, System.Enum =>
             new(name, required, ImportColumnKind.Enum, description, example, System.Enum.GetNames<TEnum>());
 
+        public static ImportColumn NumericEnum<TEnum>(string name, bool required, string description, string? example = null)
+            where TEnum : struct, System.Enum =>
+            new(name, required, ImportColumnKind.Enum, description, example, NumericValues<TEnum>());
+
+        public static ImportColumn TextEnum<TEnum>(string name, bool required, string description, IReadOnlyDictionary<TEnum, string> map, string? example = null)
+            where TEnum : struct, System.Enum =>
+            new(name, required, ImportColumnKind.Enum, description, example, map.Values.ToList());
+
+        public static IReadOnlyList<string> NumericValues<TEnum>() where TEnum : struct, System.Enum =>
+            System.Enum.GetValues<TEnum>().Select(x => Convert.ToInt32(x).ToString()).ToList();
+
         public ImportColumnDTO ToDTO() => new()
         {
             Name = Name,

@@ -10,7 +10,7 @@ namespace MaintenanceSystem.Infrastructure.Crud
     /// Base CRUD flow: normalize request -> validate -> apply to entity -> save -> return the refreshed DTO.
     /// </summary>
     internal abstract class CrudService<TEntity, TDto, TSaveRequest> : ICrudService<TDto, TSaveRequest>
-        where TEntity : AuditableEntity, new()
+        where TEntity : Entity, new()
         where TSaveRequest : class
     {
         protected CrudService(ProjectDbContext db)
@@ -20,7 +20,7 @@ namespace MaintenanceSystem.Infrastructure.Crud
 
         protected ProjectDbContext Db { get; }
 
-        /// <summary>Spanish label used in messages, e.g. "El sitio".</summary>
+        /// <summary>Spanish label used in messages, e.g. "La planta".</summary>
         protected abstract string EntityLabel { get; }
 
         protected virtual string InUseMessage =>
@@ -107,12 +107,8 @@ namespace MaintenanceSystem.Infrastructure.Crud
 
             if (entity is null)
             {
-                entity = new TEntity { CreatedBy = userName };
+                entity = new TEntity();
                 Db.Add(entity);
-            }
-            else
-            {
-                entity.UpdatedBy = userName;
             }
 
             Apply(request, entity);

@@ -1,26 +1,22 @@
-﻿using MaintenanceSystem.Domain.Constants;
+using MaintenanceSystem.Domain.Constants;
 using MaintenanceSystem.Domain.Entities.Common;
+using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace MaintenanceSystem.Domain.Entities.Catalogs
 {
     [Table(DbTables.CatPlant)]
-    public class Plant : AuditableEntity
+    public class Plant : Entity
     {
-        [Column("SITE_ID")]
-        public int SiteId { get; set; }
-
         [Column("CODE")]
+        [MaxLength(10)]
         public string Code { get; set; } = string.Empty;
 
         [Column("NAME")]
+        [MaxLength(100)]
         public string Name { get; set; } = string.Empty;
 
         [Column("IS_ACTIVE")]
         public bool IsActive { get; set; } = true;
-
-        public Site Site { get; set; } = null!;
-
-        public ICollection<Area> Areas { get; set; } = new List<Area>();
     }
 }

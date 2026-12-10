@@ -26,5 +26,16 @@
         {
             if (value is null) errors.Add($"{label} es obligatorio.");
         }
+
+        /// <summary>
+        /// Required enum that must be one of its defined values (JSON may send any number).
+        /// </summary>
+        public static void Defined<TEnum>(List<string> errors, TEnum? value, string label) where TEnum : struct, Enum
+        {
+            if (value is null)
+                errors.Add($"{label} es obligatorio.");
+            else if (!Enum.IsDefined(value.Value))
+                errors.Add($"{label} no es válido.");
+        }
     }
 }

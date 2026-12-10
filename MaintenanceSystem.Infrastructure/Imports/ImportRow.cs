@@ -131,6 +131,49 @@ namespace MaintenanceSystem.Infrastructure.Imports
             return null;
         }
 
+        /// <summary>
+        /// Enum captured by its numeric value (e.g. level 1-3, frequency in months).
+        /// </summary>
+        public TEnum? NumericEnum<TEnum>(string column, bool required) where TEnum : struct, System.Enum
+        {
+            var value = Raw(column);
+
+            if (value is null)
+            {
+                if (required) AddError($"{column}: es obligatorio.");
+                return null;
+            }
+
+            if (int.TryParse(value, out var number) && System.Enum.IsDefined(typeof(TEnum), number))
+                return (TEnum)System.Enum.ToObject(typeof(TEnum), number);
+
+            AddError($"{column}: '{value}' no es válido. Valores permitidos: {string.Join(", ", ImportColumn.NumericValues<TEnum>())}.");
+            return null;
+        }
+
+        /// <summary>
+        /// Enum captured by its database text (e.g. "Cierre", "Festivo").
+        /// </summary>
+        public TEnum? TextEnum<TEnum>(string column, bool required, IReadOnlyDictionary<TEnum, string> map) where TEnum : struct, System.Enum
+        {
+            var value = Raw(column);
+
+            if (value is null)
+            {
+                if (required) AddError($"{column}: es obligatorio.");
+                return null;
+            }
+
+            foreach (var pair in map)
+            {
+                if (string.Equals(pair.Value, value, StringComparison.OrdinalIgnoreCase))
+                    return pair.Key;
+            }
+
+            AddError($"{column}: '{value}' no es válido. Valores permitidos: {string.Join(", ", map.Values)}.");
+            return null;
+        }
+
         public void EnsureUnique(HashSet<string> seenKeys, string key)
         {
             if (!seenKeys.Add(key))

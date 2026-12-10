@@ -1,21 +1,21 @@
-﻿using MaintenanceSystem.Domain.Constants;
-using System;
+using MaintenanceSystem.Domain.Constants;
+using MaintenanceSystem.Domain.Entities.Common;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
-using System.Text;
 
 namespace MaintenanceSystem.Domain.Entities.IDM
 {
+    /// <summary>
+    /// Application role. Names are defined in <see cref="RoleNames"/>.
+    /// </summary>
     [Table(DbTables.IdmRole)]
-    public class IDMRole
+    public class IDMRole : Entity
     {
-        [Column("ID")]
-        public int Id { get; set; }
+        [Column("NAME")]
+        [MaxLength(20)]
+        public string Name { get; set; } = string.Empty;
 
-        [Column("ROLE_NAME")]
-        public string RoleName { get; set; } = string.Empty;
-
-        [Column("IS_ACTIVE")]
-        public bool IsActive { get; set; }
+        public ICollection<IDMAccountRole> AccountRoles { get; set; } = new List<IDMAccountRole>();
     }
 }

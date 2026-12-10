@@ -1,4 +1,6 @@
-﻿using MaintenanceSystem.Domain.Entities.IDM;
+using MaintenanceSystem.Domain.Constants;
+using MaintenanceSystem.Domain.Entities.IDM;
+using MaintenanceSystem.Infrastructure.Configurations.Common;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -6,22 +8,23 @@ namespace MaintenanceSystem.Infrastructure.Configurations.IDM
 {
     public class IDMRoleConfiguration : IEntityTypeConfiguration<IDMRole>
     {
+        public const int AdminId = 1;
+        public const int ReadOnlyId = 2;
+
         public void Configure(EntityTypeBuilder<IDMRole> builder)
         {
-            builder.HasKey(x => x.Id);
+            builder.ConfigureKey();
 
-            builder.Property(x => x.Id)
-                   .ValueGeneratedOnAdd();
-
-            builder.Property(x => x.RoleName)
+            builder.Property(x => x.Name)
                    .IsRequired()
-                   .HasMaxLength(100);
+                   .HasMaxLength(20);
 
-            builder.Property(x => x.IsActive)
-                   .IsRequired();
-
-            builder.HasIndex(x => x.RoleName)
+            builder.HasIndex(x => x.Name)
                    .IsUnique();
+
+            builder.HasData(
+                new IDMRole { Id = AdminId, Name = RoleNames.Admin },
+                new IDMRole { Id = ReadOnlyId, Name = RoleNames.ReadOnly });
         }
     }
 }

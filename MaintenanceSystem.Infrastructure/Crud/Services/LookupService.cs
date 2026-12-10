@@ -11,12 +11,12 @@ namespace MaintenanceSystem.Infrastructure.Crud.Services
             await db.IDMAccounts
                 .AsNoTracking()
                 .Where(x => x.IsActive)
-                .OrderBy(x => x.FullName)
+                .OrderBy(x => x.DisplayName)
                 .Select(x => new AccountLookupDTO
                 {
                     Id = x.Id,
                     DomainUserName = x.DomainUserName,
-                    FullName = x.FullName
+                    DisplayName = x.DisplayName
                 })
                 .ToListAsync(cancellationToken);
     }

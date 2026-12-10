@@ -1,4 +1,4 @@
-﻿using MaintenanceSystem.Domain.Entities.IDM;
+using MaintenanceSystem.Domain.Entities.IDM;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -11,14 +11,14 @@ namespace MaintenanceSystem.Infrastructure.Configurations.IDM
             builder.HasKey(x => new { x.AccountId, x.RoleId });
 
             builder.HasOne(x => x.Account)
-                   .WithMany()
+                   .WithMany(x => x.AccountRoles)
                    .HasForeignKey(x => x.AccountId)
                    .OnDelete(DeleteBehavior.Cascade);
 
             builder.HasOne(x => x.Role)
-                   .WithMany()
+                   .WithMany(x => x.AccountRoles)
                    .HasForeignKey(x => x.RoleId)
-                   .OnDelete(DeleteBehavior.Cascade);
+                   .OnDelete(DeleteBehavior.Restrict);
         }
     }
 }
