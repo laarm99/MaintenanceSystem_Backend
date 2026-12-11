@@ -40,7 +40,8 @@
     <Folder Include="Middlewares\" />
     <Folder Include="DependencyInjection\" />
   </ItemGroup>
-
+
+
   <!--
     dotnet publish also builds the React app (MaintenanceSystem_Frontend, next to the backend folder)
     and copies its dist folder into wwwroot, so frontend and API are published together.
